@@ -13,7 +13,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.util.Assert;
@@ -44,9 +43,6 @@ public class AccessVerificationInspector
 
     private static final AspectHelper.AnnotationHolder<AccessVerification> ANNOTATION_HOLDER = new AspectHelper.AnnotationHolder<>() {};
     private static final AspectHelper.AnnotationHolder<PreAuth> PRE_AUTH_HOLDER = new AspectHelper.AnnotationHolder<>() {};
-
-    @Pointcut(POINTCUT_PATTERN)
-    protected void inspectMethod() {}
     
     private AccessVerification.Type defaultAccessPolicy;
     private AccessVerificationService accessVerificationService;
@@ -62,7 +58,7 @@ public class AccessVerificationInspector
         this.accessVerificationService = accessVerificationService;
     }
 
-    @Around("inspectMethod()")
+    @Around(POINTCUT_PATTERN)
     public Object inspect(ProceedingJoinPoint joinPoint) throws Throwable
     {
         Throwable error  = null;

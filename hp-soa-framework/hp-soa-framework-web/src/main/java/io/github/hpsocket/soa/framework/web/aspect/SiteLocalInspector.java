@@ -6,7 +6,6 @@ import io.github.hpsocket.soa.framework.web.annotation.SiteLocal;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
-import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.core.annotation.Order;
 
 import static io.github.hpsocket.soa.framework.core.exception.ServiceException.FORBID_EXCEPTION;
@@ -20,11 +19,8 @@ public class SiteLocalInspector
 {
     private static final String POINTCUT_PATTERN = AccessVerificationInspector.POINTCUT_PATTERN
                                                  + " && (@annotation(io.github.hpsocket.soa.framework.web.annotation.SiteLocal) || @within(io.github.hpsocket.soa.framework.web.annotation.SiteLocal))";
-
-    @Pointcut(POINTCUT_PATTERN)
-    protected void beforeMethod() {}
     
-    @Before(value = "beforeMethod()")
+    @Before(POINTCUT_PATTERN)
     public void verifyRequestIP(JoinPoint point)
     {
         String ip = RequestContext.getClientAddr();
