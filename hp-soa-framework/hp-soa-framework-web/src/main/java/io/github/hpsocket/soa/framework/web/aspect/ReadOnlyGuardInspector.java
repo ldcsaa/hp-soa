@@ -7,7 +7,6 @@ import io.github.hpsocket.soa.framework.web.support.WebServerHelper;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
-import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.core.annotation.Order;
 import org.springframework.util.Assert;
 
@@ -21,12 +20,8 @@ public class ReadOnlyGuardInspector
     private static final String POINTCUT_PATTERN = "@annotation(io.github.hpsocket.soa.framework.web.annotation.ReadOnlyGuard) || @within(io.github.hpsocket.soa.framework.web.annotation.ReadOnlyGuard)";
     
     private static final AspectHelper.AnnotationHolder<ReadOnlyGuard> ANNOTATION_HOLDER = new AspectHelper.AnnotationHolder<>() {};
-
-
-    @Pointcut(POINTCUT_PATTERN)
-    protected void beforeMethod() {}
     
-    @Before(value = "beforeMethod()")
+    @Before(POINTCUT_PATTERN)
     public void verifyReadOnly(JoinPoint point)
     {
         if(!AppConfigHolder.isReadOnly())

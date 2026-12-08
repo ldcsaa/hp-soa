@@ -1,6 +1,7 @@
 package io.github.hpsocket.soa.starter.web.config;
 
 import io.github.hpsocket.soa.framework.web.aspect.AccessVerificationInspector;
+import io.github.hpsocket.soa.framework.web.aspect.AsyncMdcApplicationEventInspector;
 import io.github.hpsocket.soa.framework.web.aspect.ReadOnlyGuardInspector;
 import io.github.hpsocket.soa.framework.web.aspect.SiteLocalInspector;
 import io.github.hpsocket.soa.framework.web.propertries.IAccessVerificationProperties;
@@ -15,7 +16,8 @@ import org.springframework.context.annotation.Import;
 @AutoConfiguration
 @Import({
             SiteLocalInspector.class,
-            ReadOnlyGuardInspector.class
+            ReadOnlyGuardInspector.class,
+            AsyncMdcApplicationEventInspector.class
         })
 public class AspectAopConfig
 {
