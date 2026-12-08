@@ -47,7 +47,7 @@ public class SoaTaskProperties
         public static class Shutdown
         {
             private boolean awaitTermination = false;
-            private int awaitTerminationPeriod = 5;
+            private int awaitTerminationPeriod = 15;
         }
     }
     

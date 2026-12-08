@@ -93,12 +93,12 @@ public class MdcAttr
     
     public MdcAttr()
     {
-        ctxMap = new HashMap<>();
+        this(null);
     }
     
-    public MdcAttr(Map<String, String> mdcMap)
+    public MdcAttr(Map<String, String> ctxMap)
     {
-        this.ctxMap = mdcMap;
+        setCtxMap(ctxMap);
     }
     
     public static MdcAttr from(Map<String, String> mdcMap)
@@ -151,7 +151,7 @@ public class MdcAttr
 
     public void setCtxMap(Map<String, String> ctxMap)
     {
-        this.ctxMap = ctxMap;
+        this.ctxMap = ctxMap != null ? ctxMap : new HashMap<>();
     }
 
     public String getTraceId()

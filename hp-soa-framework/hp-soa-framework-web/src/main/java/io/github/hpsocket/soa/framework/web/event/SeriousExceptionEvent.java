@@ -1,6 +1,7 @@
 package io.github.hpsocket.soa.framework.web.event;
 
 import lombok.Getter;
+import org.springframework.context.ApplicationEvent;
 
 import java.time.Clock;
 
@@ -9,7 +10,7 @@ import java.time.Clock;
  * @date 2026/7/7 14:03
  */
 @Getter
-public class SeriousExceptionEvent extends MdcApplicationEvent
+public class SeriousExceptionEvent extends ApplicationEvent
 {
     public SeriousExceptionEvent(Throwable error)
     {

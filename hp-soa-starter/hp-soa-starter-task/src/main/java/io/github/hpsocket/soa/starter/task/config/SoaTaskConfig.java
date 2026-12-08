@@ -6,14 +6,18 @@ import io.github.hpsocket.soa.framework.web.support.WebServerHelper;
 import io.github.hpsocket.soa.starter.task.aspect.ScheduledTaskTraceIdInspector;
 import io.github.hpsocket.soa.starter.task.properties.SoaTaskProperties;
 import io.github.hpsocket.soa.starter.task.properties.SoaTaskProperties.Scheduling;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.task.ThreadPoolTaskExecutorBuilder;
 import org.springframework.boot.task.ThreadPoolTaskExecutorCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.task.TaskDecorator;
+import org.springframework.scheduling.annotation.AsyncConfigurer;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
@@ -30,7 +34,8 @@ import java.util.concurrent.*;
 @ConditionalOnProperty(name = "spring.task.enabled", matchIfMissing = true)
 public class SoaTaskConfig
 {
-    public static final String mdcTaskDecoratorBeanName = "mdcTaskDecorator";
+    public static final String mdcTaskDecoratorBeanName        = "mdcTaskDecorator";
+    public static final String applicationTaskExecutorBeanName = TaskExecutionAutoConfiguration.APPLICATION_TASK_EXECUTOR_BEAN_NAME;
     
     private SoaTaskProperties soaTaskProperties;
     
@@ -71,6 +76,39 @@ public class SoaTaskConfig
         };
     }
     
+    /** 异步任务执行器（绑定 {@linkplain TaskDecorator}，使 {@linkplain org.slf4j.MDC MDC} 调用链信息跨线程传播）<p>
+     * Spring Boot 的 <i>applicationTaskExecutor</i> 自动配置受 <i>OnExecutorCondition</i> 约束：当容器中已存在
+     * {@linkplain java.util.concurrent.Executor Executor} Bean（例如本配置类的 {@link #taskScheduler()}）时不会创建，
+     * 从而导致 {@link #taskDecorator()} 无处生效，故此处显式创建。<br>
+     * 执行器参数复用 Spring Boot 的 <i>spring.task.execution.*</i> 配置，并应用容器中所有
+     * {@linkplain ThreadPoolTaskExecutorCustomizer}（如 {@link #taskExecutorCustomizer()}）
+     */
+    @Bean(applicationTaskExecutorBeanName)
+    @ConditionalOnMissingBean(name = applicationTaskExecutorBeanName)
+    ThreadPoolTaskExecutor applicationTaskExecutor(
+        ThreadPoolTaskExecutorBuilder builder,
+        @Qualifier(mdcTaskDecoratorBeanName) TaskDecorator taskDecorator)
+    {
+        return builder.taskDecorator(taskDecorator).build();
+    }
+
+    /** {@linkplain AsyncConfigurer} 异步配置：把 <i>@Async</i> 的执行器指向 {@linkplain #applicationTaskExecutorBeanName}<p>
+     * 注意：容器中只允许存在一个 {@linkplain AsyncConfigurer} Bean，应用程序可自行定义（此时本配置自动退让）
+     */
+    @Bean
+    @ConditionalOnMissingBean(AsyncConfigurer.class)
+    AsyncConfigurer asyncConfigurer(@Qualifier(applicationTaskExecutorBeanName) ThreadPoolTaskExecutor applicationTaskExecutor)
+    {
+        return new AsyncConfigurer()
+        {
+            @Override
+            public Executor getAsyncExecutor()
+            {
+                return applicationTaskExecutor;
+            }
+        };
+    }
+
     @Bean
     ThreadPoolTaskExecutorCustomizer taskExecutorCustomizer()
     {
