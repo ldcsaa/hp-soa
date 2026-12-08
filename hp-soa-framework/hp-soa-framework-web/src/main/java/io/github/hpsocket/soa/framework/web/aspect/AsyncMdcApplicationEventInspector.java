@@ -14,15 +14,15 @@ import org.springframework.core.annotation.Order;
 @Order(0)
 public class AsyncMdcApplicationEventInspector
 {
-    static final String POINTCUT_PATTERN    = """
-                                                execution (public void *.*(..)) && args(event)"
-                                                && @annotation(org.springframework.scheduling.annotation.Async)
-                                                && 
-                                                (
-                                                    @annotation(org.springframework.context.event.EventListener) ||
-                                                    @annotation(org.springframework.transaction.event.TransactionalEventListener)
-                                                )
-                                              """;
+    private static final String POINTCUT_PATTERN = """
+                                                     execution (public void *.*(..)) && args(event)"
+                                                     && @annotation(org.springframework.scheduling.annotation.Async)
+                                                     && 
+                                                     (
+                                                         @annotation(org.springframework.context.event.EventListener) ||
+                                                         @annotation(org.springframework.transaction.event.TransactionalEventListener)
+                                                     )
+                                                   """;
 
     @Around(POINTCUT_PATTERN)
     public Object inspect(ProceedingJoinPoint joinPoint, MdcApplicationEvent event) throws Throwable
