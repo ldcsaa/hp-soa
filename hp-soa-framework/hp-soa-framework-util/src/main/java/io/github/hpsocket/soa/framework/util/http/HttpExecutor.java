@@ -1302,29 +1302,19 @@ public class HttpExecutor
             {
                 if(classOrType instanceof Class clazz)
                 {
-                    if(clazz.equals(byte[].class)) response = (R)resp.getContent();
+                    if(clazz.equals(byte[].class))
+                        response = (R)resp.getContent();
+                    else if(clazz.equals(String.class))
+                        response = (R)resp.toString();
                     else
-                    {
-                        String result = resp.toString();
-
-                        if(clazz.equals(String.class)) response = (R)result;
-                        else response = (R)JSON.parseObject(result, clazz);
-                    }
+                        response = (R)JSON.parseObject(resp.getContent(), clazz);
                 }
                 else if(classOrType instanceof Type type)
-                {
-                    String result = resp.toString();
-                    response = JSON.parseObject(result, type);
-                }
+                    response = JSON.parseObject(resp.getContent(), type);
                 else if(classOrType instanceof TypeReference typeReference)
-                {
-                    String result = resp.toString();
-                    response = (R)JSON.parseObject(result, typeReference);
-                }
+                    response = (R)JSON.parseObject(resp.getContent(), typeReference.getType());
                 else
-                {
                     throw new IllegalArgumentException("invalid classOrType argument");
-                }
             }
             else if(!resp.isNoError())
                 throw new ServiceException(resp.getErrorInfo(), ServiceException.OUTER_API_CALL_FAIL);
