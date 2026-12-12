@@ -39,6 +39,7 @@
         <snail-job.version>1.10.0</snail-job.version>
         <sentinel.version>1.8.10</sentinel.version>
         <rocketmq-spring-boot.version>2.3.6</rocketmq-spring-boot.version>
+        <rocketmq-tools.version>5.5.1</rocketmq-tools.version>
         
         <caffeine.version>3.3.1</caffeine.version>
         <zstd-jni.version>1.5.7-28</zstd-jni.version>
@@ -482,6 +483,11 @@
                 <groupId>org.apache.rocketmq</groupId>
                 <artifactId>rocketmq-spring-boot-starter</artifactId>
                 <version>${rocketmq-spring-boot.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.rocketmq</groupId>
+                <artifactId>rocketmq-tools</artifactId>
+                <version>${rocketmq-tools.version}</version>
             </dependency>
             
             <dependency>
