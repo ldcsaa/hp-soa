@@ -1,4 +1,4 @@
-package io.github.hpsocket.soa.starter.rocketmq.support;
+package io.github.hpsocket.soa.starter.rocketmq.properties;
 
 import lombok.Getter;
 import lombok.Setter;

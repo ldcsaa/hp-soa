@@ -5,7 +5,7 @@ import io.github.hpsocket.soa.starter.rocketmq.consumer.aspect.RocketmqListenerM
 import io.github.hpsocket.soa.starter.rocketmq.consumer.aspect.RocketmqListenerTracingInspector;
 import io.github.hpsocket.soa.starter.rocketmq.consumer.listener.RocketmqReadOnlyEventListener;
 import io.github.hpsocket.soa.starter.rocketmq.support.SoaRocketMQClientTemplate;
-import io.github.hpsocket.soa.starter.rocketmq.support.SoaSimpleConsumerReceiveProperties;
+import io.github.hpsocket.soa.starter.rocketmq.properties.SoaSimpleConsumerReceiveProperties;
 import org.apache.rocketmq.client.autoconfigure.RocketMQAutoConfiguration;
 import org.apache.skywalking.apm.toolkit.trace.Trace;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Primary;
 import static org.apache.rocketmq.client.autoconfigure.RocketMQAutoConfiguration.*;
 
 /** <b>HP-SOA RocketMQ 配置</b> */
-@Import({SoaSimpleConsumerConfig.class})
+@Import({SoaRocketmqSimpleConsumerConfig.class, SoaRocketmqInitializeConfig.class})
 @AutoConfiguration(before = {RocketMQAutoConfiguration.class})
 @EnableConfigurationProperties(SoaSimpleConsumerReceiveProperties.class)
 public class SoaRocketmqConfig

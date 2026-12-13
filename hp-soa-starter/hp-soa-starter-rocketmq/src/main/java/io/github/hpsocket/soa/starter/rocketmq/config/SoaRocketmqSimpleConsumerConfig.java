@@ -20,9 +20,9 @@ import java.util.stream.Collectors;
  * 让 {@linkplain SoaSimpleMessageListener} 注解的消息监听器来处理 {@linkplain org.apache.rocketmq.client.core.RocketMQClientTemplate#receive(int, java.time.Duration) RocketMQClientTemplate.receive(int maxMessageNum, Duration invisibleDuration)} 接收到的消息
  */
 @AutoConfiguration
-public class SoaSimpleConsumerConfig implements SmartInitializingSingleton
+public class SoaRocketmqSimpleConsumerConfig implements SmartInitializingSingleton
 {
-    SoaSimpleConsumerConfig(SpringContextHolder springContextHolder)
+    SoaRocketmqSimpleConsumerConfig(SpringContextHolder springContextHolder)
     {
         
     }
