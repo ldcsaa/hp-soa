@@ -8,7 +8,6 @@ import io.github.hpsocket.soa.framework.web.support.WebServerHelper;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import lombok.extern.slf4j.Slf4j;
 import org.jboss.logging.MDC;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
@@ -17,12 +16,13 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 import static io.github.hpsocket.soa.framework.web.support.WebServerHelper.*;
 import static org.springframework.web.context.request.ServletRequestAttributes.SCOPE_REQUEST;
 
 /** <b>HTTP 请求上下文</b> */
-@Slf4j
 public class RequestContext
 {
     public static final ServletRequestAttributes getServletRequestAttributes()
@@ -78,120 +78,136 @@ public class RequestContext
     {
         getServletRequestAttributes().removeAttribute(name, SCOPE_REQUEST);
     }
-    
+
+    public static final <T> T getRequestAttributeValueOrDefault(RequestAttribute attribute, Function<RequestAttribute, T> func, T defaultValue)
+    {
+        return attribute != null ? func.apply(attribute) : defaultValue;
+    }
+
+    public static final <T> T getRequestAttributeValue(RequestAttribute attribute, Function<RequestAttribute, T> func)
+    {
+        return getRequestAttributeValueOrDefault(attribute, func, null);
+    }
+
+    public static final <T> void setRequestAttributeValue(RequestAttribute attribute, BiConsumer<RequestAttribute, T> consumer, T value)
+    {
+        if(attribute != null)
+            consumer.accept(attribute, value);
+    }
+
     public static final String getAppCode()
     {
-        return getRequestAttribute().getAppCode();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getAppCode, "");
     }
 
     public static final String getSrcAppCode()
     {
-        return getRequestAttribute().getSrcAppCode();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getSrcAppCode, "");
     }
 
     public static final String getToken()
     {
-        return getRequestAttribute().getToken();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getToken, "");
     }
 
     public static final String getRegion()
     {
-        return getRequestAttribute().getRegion();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRegion, "");
     }
 
     public static final String getLanguage()
     {
-        return getRequestAttribute().getLanguage();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getLanguage, "");
     }
 
     public static final String getVersion()
     {
-        return getRequestAttribute().getVersion();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getVersion, "");
     }
 
     public static final String getExtra()
     {
-        return getRequestAttribute().getExtra();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getExtra, "");
     }
 
     public static final String getRequestId()
     {
-        return getRequestAttribute().getRequestId();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRequestId, "");
     }
 
     public static final String getSessionId()
     {
-        return getRequestAttribute().getSessionId();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getSessionId, "");
     }
 
     public static final String getClientId()
     {
-        return getRequestAttribute().getClientId();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getClientId, "");
     }
 
     public static final String getClientAddr()
     {
-        return getRequestAttribute().getClientAddr();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getClientAddr, "");
     }
 
     public static final String getRequestUri()
     {
-        return getRequestAttribute().getRequestUri();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRequestUri, "");
     }
-    
+
     public static final String getRequestPath()
     {
-        return getRequestAttribute().getRequestPath();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRequestPath, "");
     }
-    
+
     public static final String getRequestMethod()
     {
-        return getRequestAttribute().getRequestMethod();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRequestMethod, "");
     }
 
     public static final Map<String, String> getRequestParams()
     {
-        return getRequestAttribute().getRequestParams();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRequestParams, Map.of());
     }
-    
+
     public static final Long getGroupId()
     {
-        return getRequestAttribute().getGroupId();
+        return getRequestAttributeValue(getRequestAttribute(), RequestAttribute::getGroupId);
     }
 
     public static final Long getUserId()
     {
-        return getRequestAttribute().getUserId();
+        return getRequestAttributeValue(getRequestAttribute(), RequestAttribute::getUserId);
     }
 
     public static final String getUserName()
     {
-        return getRequestAttribute().getUserName();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getUserName, "");
     }
 
     public static final Object getUserData()
     {
-        return getRequestAttribute().getUserData();
+        return getRequestAttributeValue(getRequestAttribute(), RequestAttribute::getUserData);
     }
 
     public static final void  setUserData(Object userData)
     {
-        getRequestAttribute().setUserData(userData);
+        setRequestAttributeValue(getRequestAttribute(), RequestAttribute::setUserData, userData);
     }
 
     public static final String getPermission()
     {
-        return getRequestAttribute().getPermission();
+        return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getPermission, "");
     }
     
     public static final Object getBody()
     {
-        return getRequestAttribute().getBody();
+        return getRequestAttributeValue(getRequestAttribute(), RequestAttribute::getBody);
     }
     
     static final void setBody(Object body)
     {
-        getRequestAttribute().setBody(body);
+        setRequestAttributeValue(getRequestAttribute(), RequestAttribute::setBody, body);
     }
     
     public static final void setServletResponseStatus(int sc)
