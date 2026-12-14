@@ -79,17 +79,17 @@ public class RequestContext
         getServletRequestAttributes().removeAttribute(name, SCOPE_REQUEST);
     }
 
-    public static final <T> T getRequestAttributeValueOrDefault(RequestAttribute attribute, Function<RequestAttribute, T> func, T defaultValue)
+    private static final <T> T getRequestAttributeValueOrDefault(RequestAttribute attribute, Function<RequestAttribute, T> func, T defaultValue)
     {
         return attribute != null ? func.apply(attribute) : defaultValue;
     }
 
-    public static final <T> T getRequestAttributeValue(RequestAttribute attribute, Function<RequestAttribute, T> func)
+    private static final <T> T getRequestAttributeValue(RequestAttribute attribute, Function<RequestAttribute, T> func)
     {
         return getRequestAttributeValueOrDefault(attribute, func, null);
     }
 
-    public static final <T> void setRequestAttributeValue(RequestAttribute attribute, BiConsumer<RequestAttribute, T> consumer, T value)
+    private static final <T> void setRequestAttributeValue(RequestAttribute attribute, BiConsumer<RequestAttribute, T> consumer, T value)
     {
         if(attribute != null)
             consumer.accept(attribute, value);
