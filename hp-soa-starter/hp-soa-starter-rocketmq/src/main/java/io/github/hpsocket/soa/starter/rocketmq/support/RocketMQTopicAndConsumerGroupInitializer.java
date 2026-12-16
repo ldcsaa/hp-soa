@@ -32,6 +32,12 @@ public class RocketMQTopicAndConsumerGroupInitializer implements ApplicationRunn
     @Override
     public void run(ApplicationArguments args)
     {
+        if(!initializeProperties.isEnabled())
+        {
+            log.warn("'rocketmq.initialize.enabled' is false, skip annotation auto initialization");
+            return;
+        }
+
         String nameServer = initializeProperties.getNameServer();
         if(GeneralHelper.isStrEmpty(nameServer))
         {
