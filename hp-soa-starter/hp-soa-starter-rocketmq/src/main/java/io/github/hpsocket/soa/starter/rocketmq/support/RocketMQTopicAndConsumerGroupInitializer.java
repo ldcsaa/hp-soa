@@ -32,10 +32,10 @@ public class RocketMQTopicAndConsumerGroupInitializer implements ApplicationRunn
     @Override
     public void run(ApplicationArguments args)
     {
-        String nameServer = initializeProperties.getNameServerAddresses();
+        String nameServer = initializeProperties.getNameServer();
         if(GeneralHelper.isStrEmpty(nameServer))
         {
-            log.warn("'rocketmq.initialize.name-server-addresses' not configured, skip annotation auto initialization");
+            log.warn("'rocketmq.initialize.name-server' not configured, skip annotation auto initialization");
             return;
         }
 
@@ -127,7 +127,7 @@ public class RocketMQTopicAndConsumerGroupInitializer implements ApplicationRunn
         try
         {
             adminExt.examineTopicRouteInfo(topicName);
-            log.debug("Topic already exists, skip creation: {}", topicName);
+            log.info("Topic already exists, skip creation: {}", topicName);
         }
         catch(Exception ex)
         {

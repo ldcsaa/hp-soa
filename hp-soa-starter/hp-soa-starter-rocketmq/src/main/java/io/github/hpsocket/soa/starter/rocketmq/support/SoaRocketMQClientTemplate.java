@@ -149,29 +149,27 @@ public class SoaRocketMQClientTemplate extends RocketMQClientTemplate implements
     protected Map<String, Object> processHeadersToSend(Map<String, Object> headers)
     {
         WebServerHelper.assertAppIsNotReadOnly();
+        Map<String, Object> mutableHeaders = (headers == null) ? new HashMap<>() : new HashMap<>(headers);
         
-        if(headers == null)
-            headers = new HashMap<>();
-        
-        String messageId = (String)headers.get(RocketmqConstant.HEADER_MSG_ID);
-        String sourceRequestId = (String)headers.get(RocketmqConstant.HEADER_SOURCE_REQUEST_ID);
+        String messageId = (String)mutableHeaders.get(RocketmqConstant.HEADER_MSG_ID);
+        String sourceRequestId = (String)mutableHeaders.get(RocketmqConstant.HEADER_SOURCE_REQUEST_ID);
         
         if(GeneralHelper.isStrEmpty(messageId))
         {
-            UUID id = (UUID)headers.get(MessageHeaders.ID);
+            UUID id = (UUID)mutableHeaders.get(MessageHeaders.ID);
             
             if(id != null)
                 messageId = id.toString();
             else
                 messageId = IdGenerator.nextIdStr();
-            
-            headers.put(RocketmqConstant.HEADER_MSG_ID, messageId);
+
+            mutableHeaders.put(RocketmqConstant.HEADER_MSG_ID, messageId);
         }
         
         if(GeneralHelper.isStrEmpty(sourceRequestId))
-            headers.put(RocketmqConstant.HEADER_SOURCE_REQUEST_ID, MDC.get(MdcAttr.MDC_REQUEST_ID_KEY));
+            mutableHeaders.put(RocketmqConstant.HEADER_SOURCE_REQUEST_ID, MDC.get(MdcAttr.MDC_REQUEST_ID_KEY));
         
-        return headers;
+        return mutableHeaders;
     }
     
     private SoaSimpleConsumerReceiveProperties parseReceiveProperties()
