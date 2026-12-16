@@ -18,7 +18,7 @@ public class SoaTopicAndConsumerGroupInitializeProperties
     /** 是否开启自动创建Topic和Consumer Group */
     private boolean enabled = false;
     /** Name-Server 地址 */
-    private String nameServerAddresses;
+    private String nameServer;
     /** Admin 管理组名称 */
     private String adminGroup = "ROCKETMQ_ANNOTATION_INIT_GROUP";
     /** Admin 管理实例前缀 */
