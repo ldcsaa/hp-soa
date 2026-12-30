@@ -8,7 +8,7 @@ import io.github.hpsocket.soa.framework.web.support.WebServerHelper;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.jboss.logging.MDC;
+import org.slf4j.MDC;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -132,6 +132,10 @@ public class RequestContext
 
     public static final String getRequestId()
     {
+        String requestId = MDC.get(MdcAttr.MDC_REQUEST_ID_KEY);
+        if(GeneralHelper.isStrNotEmpty(requestId))
+            return requestId;
+
         return getRequestAttributeValueOrDefault(getRequestAttribute(), RequestAttribute::getRequestId, "");
     }
 
