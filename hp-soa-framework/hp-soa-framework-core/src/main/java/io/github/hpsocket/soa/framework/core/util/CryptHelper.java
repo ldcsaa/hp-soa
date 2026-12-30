@@ -905,17 +905,6 @@ public class CryptHelper
      */
     public static final String sm2Decrypt(byte[] encrypted, String privateKey)
     {
-        if(encrypted == null || encrypted.length == 0) {
-            throw new IllegalArgumentException("encrypted content is empty");
-        }
-
-        if(encrypted[0] != SM2_ENC_CONTENT_PREFIX) {
-            byte[] origin = encrypted;
-            encrypted     = new byte[encrypted.length + 1];
-            encrypted[0]  = SM2_ENC_CONTENT_PREFIX;
-            System.arraycopy(origin, 0, encrypted, 1, origin.length);
-        }
-
         return sm2Decrypt(encrypted, stringToSm2PrivateKey(privateKey));
     }
 
@@ -928,6 +917,17 @@ public class CryptHelper
      */
     public static final String sm2Decrypt(byte[] encrypted, ECPrivateKeyParameters privateKey)
     {
+        if(encrypted == null || encrypted.length == 0)
+            throw new IllegalArgumentException("encrypted content is empty");
+
+        if(encrypted[0] != SM2_ENC_CONTENT_PREFIX)
+        {
+            byte[] origin = encrypted;
+            encrypted     = new byte[encrypted.length + 1];
+            encrypted[0]  = SM2_ENC_CONTENT_PREFIX;
+            System.arraycopy(origin, 0, encrypted, 1, origin.length);
+        }
+
         try
         {
             SM2Engine engine = new SM2Engine();
