@@ -880,7 +880,7 @@ public class CryptHelper
         }
         catch(Exception e)
         {
-            throw new RuntimeException(e);
+            throw new IllegalArgumentException("SM2 encrypt failed", e);
         }
     }
 
@@ -937,7 +937,7 @@ public class CryptHelper
         }
         catch(Exception e)
         {
-            throw new RuntimeException(e);
+            throw new IllegalArgumentException("SM2 decrypt failed", e);
         }
     }
 
@@ -984,7 +984,7 @@ public class CryptHelper
         }
         catch(Exception e)
         {
-            throw new RuntimeException(e);
+            throw new IllegalArgumentException("SM2 sign failed", e);
         }
     }
 
